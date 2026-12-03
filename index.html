@@ -76,7 +76,7 @@
 
             </div>
 
-            <!-- Hidden file inputs -->
+            <!-- HIDDEN FILE INPUTS -->
             <input
                 type="file"
                 id="cameraInput"
@@ -111,6 +111,7 @@
             </div>
 
             <div class="document-categories">
+
                 <button class="category active" data-category="all">
                     All
                 </button>
@@ -122,6 +123,7 @@
                 <button class="category" data-category="pdf">
                     PDF
                 </button>
+
             </div>
         </section>
 
@@ -134,6 +136,7 @@
                     <div class="empty-icon">▤</div>
                     <h3>No documents yet</h3>
                     <p>Your scanned documents will appear here.</p>
+
                     <button id="startScanningButton">
                         Start scanning
                     </button>
@@ -175,8 +178,58 @@
 
     </div>
 
+    <!-- SMARTSCAN EDITOR -->
+    <div id="editorModal" class="editor-modal" hidden>
+
+        <div class="editor-header">
+            <button id="closeEditor" type="button">Cancel</button>
+
+            <h2>Edit Scan</h2>
+
+            <button id="saveScan" type="button">Download</button>
+        </div>
+
+        <div class="editor-preview">
+            <canvas id="editorCanvas"></canvas>
+        </div>
+
+        <div class="editor-tools">
+
+            <button id="rotateLeft" type="button">
+                ↶ Rotate Left
+            </button>
+
+            <button id="rotateRight" type="button">
+                ↷ Rotate Right
+            </button>
+
+        </div>
+
+        <div class="filter-tools">
+
+            <button type="button" data-filter="original">
+                Original
+            </button>
+
+            <button type="button" data-filter="color">
+                Color
+            </button>
+
+            <button type="button" data-filter="grayscale">
+                Grayscale
+            </button>
+
+            <button type="button" data-filter="blackwhite">
+                B&W
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT FILES -->
     <script src="scanner.js"></script>
-<script src="app.js"></script>
+    <script src="app.js"></script>
 
 </body>
 </html>
