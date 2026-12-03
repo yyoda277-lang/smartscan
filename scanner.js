@@ -11,10 +11,15 @@ const SmartScanner = (() => {
     let rotation = 0;
     let currentFilter = "original";
 
-    // CREATE IMAGE FROM FILE
+    // LOAD IMAGE FROM FILE
     function loadImage(file) {
 
         return new Promise((resolve, reject) => {
+
+            if (!file || !file.type.startsWith("image/")) {
+                reject(new Error("Please select a valid image."));
+                return;
+            }
 
             const reader = new FileReader();
 
@@ -23,6 +28,7 @@ const SmartScanner = (() => {
                 const image = new Image();
 
                 image.onload = () => {
+
                     originalImage = image;
                     currentImage = image;
 
@@ -32,52 +38,25 @@ const SmartScanner = (() => {
                     resolve(image);
                 };
 
-                image.onerror = reject;
-                image.src = reader.result;
+                image.onerror = () => {
+                    reject(new Error("Unable to read this image."));
+                };
 
+                image.src = reader.result;
             };
 
-            reader.onerror = reject;
+            reader.onerror = () => {
+                reject(new Error("Unable to load the selected file."));
+            };
+
             reader.readAsDataURL(file);
 
         });
-
     }
 
-    // CREATE PROCESSING CANVAS
-    function createCanvas() {
-
-        if (!currentImage) {
-            throw new Error("No document loaded.");
-        }
-
-        const canvas = document.createElement("canvas");
-        const context = canvas.getContext("2d");
-
-        const width = currentImage.width;
-        const height = currentImage.height;
-
-        const sideways = rotation % 180 !== 0;
-
-        canvas.width = sideways ? height : width;
-        canvas.height = sideways ? width : height;
-
-        context.translate(canvas.width / 2, canvas.height / 2);
-        context.rotate(rotation * Math.PI / 180);
-
-        context.filter = getFilter();
-
-        context.drawImage(
-            currentImage,
-            -width / 2,
-            -height / 2,
-            width,
-            height
-        );
-
-        context.filter = "none";
-
-        return canvas;
+    // CHECK IMAGE STATUS
+    function isLoaded() {
+        return originalImage !== null;
     }
 
     // GET IMAGE FILTER
@@ -96,22 +75,68 @@ const SmartScanner = (() => {
 
             default:
                 return "none";
+        }
+    }
 
+    // CREATE PROCESSING CANVAS
+    function createCanvas() {
+
+        if (!currentImage) {
+            throw new Error("No document loaded.");
         }
 
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d");
+
+        if (!context) {
+            throw new Error("Unable to create image canvas.");
+        }
+
+        const width = currentImage.width;
+        const height = currentImage.height;
+
+        const sideways = rotation % 180 !== 0;
+
+        canvas.width = sideways ? height : width;
+        canvas.height = sideways ? width : height;
+
+        context.translate(canvas.width / 2, canvas.height / 2);
+
+        context.rotate(rotation * Math.PI / 180);
+
+        context.filter = getFilter();
+
+        context.drawImage(
+            currentImage,
+            -width / 2,
+            -height / 2,
+            width,
+            height
+        );
+
+        context.filter = "none";
+
+        return canvas;
     }
 
     // ROTATE DOCUMENT
     function rotate(degrees = 90) {
 
+        if (!isLoaded()) {
+            throw new Error("Load an image first.");
+        }
+
         rotation = (rotation + degrees + 360) % 360;
 
         return createCanvas();
-
     }
 
-    // APPLY FILTER
+    // APPLY IMAGE FILTER
     function applyFilter(filter) {
+
+        if (!isLoaded()) {
+            throw new Error("Load an image first.");
+        }
 
         const availableFilters = [
             "original",
@@ -127,17 +152,20 @@ const SmartScanner = (() => {
         currentFilter = filter;
 
         return createCanvas();
-
     }
 
-    // RESTORE ORIGINAL IMAGE
+    // RESET IMAGE EDITS
     function reset() {
 
+        if (!originalImage) {
+            return null;
+        }
+
+        currentImage = originalImage;
         rotation = 0;
         currentFilter = "original";
 
         return createCanvas();
-
     }
 
     // EXPORT IMAGE
@@ -146,21 +174,21 @@ const SmartScanner = (() => {
         const canvas = createCanvas();
 
         return canvas.toDataURL(format, quality);
-
     }
 
     // GET CURRENT CANVAS
     function getCanvas() {
 
         return createCanvas();
-
     }
 
-    // CHECK IMAGE STATUS
-    function isLoaded() {
+    // GET CURRENT IMAGE SETTINGS
+    function getSettings() {
 
-        return originalImage !== null;
-
+        return {
+            rotation,
+            filter: currentFilter
+        };
     }
 
     // PUBLIC FUNCTIONS
@@ -171,7 +199,8 @@ const SmartScanner = (() => {
         reset,
         exportImage,
         getCanvas,
-        isLoaded
+        isLoaded,
+        getSettings
     };
 
 })();
