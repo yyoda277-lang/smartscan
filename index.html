@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#16865b">
+    <meta name="description" content="SmartScan - Your personal document scanner">
+
+    <title>SmartScan - Document Scanner</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon">S</div>
+                <div>
+                    <h1>SmartScan</h1>
+                    <p>Your documents, simplified.</p>
+                </div>
+            </div>
+
+            <button class="profile-button" aria-label="Profile">
+                <span>U</span>
+            </button>
+        </header>
+
+        <!-- SEARCH -->
+        <section class="search-section">
+            <div class="search-box">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search your documents..."
+                    aria-label="Search documents"
+                >
+            </div>
+        </section>
+
+        <!-- WELCOME -->
+        <section class="welcome-section">
+            <h2>Welcome to SmartScan</h2>
+            <p>Scan, organize and manage your documents.</p>
+        </section>
+
+        <!-- SCAN ACTIONS -->
+        <section class="scan-actions">
+
+            <button class="main-scan-button" id="scanButton">
+                <span class="scan-icon">▣</span>
+                <span>Scan Document</span>
+                <small>Capture using your camera</small>
+            </button>
+
+            <div class="secondary-actions">
+
+                <button class="action-card" id="galleryButton">
+                    <span class="action-icon">▧</span>
+                    <strong>Gallery</strong>
+                    <small>Import photos</small>
+                </button>
+
+                <button class="action-card" id="filesButton">
+                    <span class="action-icon">▤</span>
+                    <strong>My Files</strong>
+                    <small>Browse documents</small>
+                </button>
+
+            </div>
+
+            <!-- Hidden file inputs -->
+            <input
+                type="file"
+                id="cameraInput"
+                accept="image/*"
+                capture="environment"
+                hidden
+            >
+
+            <input
+                type="file"
+                id="galleryInput"
+                accept="image/*"
+                multiple
+                hidden
+            >
+
+            <input
+                type="file"
+                id="documentInput"
+                accept="application/pdf,image/*"
+                multiple
+                hidden
+            >
+
+        </section>
+
+        <!-- QUICK ACCESS -->
+        <section class="quick-section">
+            <div class="section-heading">
+                <h2>My Documents</h2>
+                <button id="viewAllButton">View all</button>
+            </div>
+
+            <div class="document-categories">
+                <button class="category active" data-category="all">
+                    All
+                </button>
+
+                <button class="category" data-category="recent">
+                    Recent
+                </button>
+
+                <button class="category" data-category="pdf">
+                    PDF
+                </button>
+            </div>
+        </section>
+
+        <!-- DOCUMENT LIST -->
+        <section class="documents-section">
+
+            <div id="documentList" class="document-list">
+
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">▤</div>
+                    <h3>No documents yet</h3>
+                    <p>Your scanned documents will appear here.</p>
+                    <button id="startScanningButton">
+                        Start scanning
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BOTTOM NAVIGATION -->
+        <nav class="bottom-navigation">
+
+            <button class="nav-item active" data-page="home">
+                <span>⌂</span>
+                <small>Home</small>
+            </button>
+
+            <button class="nav-item" data-page="documents">
+                <span>▤</span>
+                <small>Documents</small>
+            </button>
+
+            <button class="nav-item scan-nav" id="bottomScanButton">
+                <span>+</span>
+                <small>Scan</small>
+            </button>
+
+            <button class="nav-item" data-page="tools">
+                <span>⚙</span>
+                <small>Tools</small>
+            </button>
+
+            <button class="nav-item" data-page="settings">
+                <span>☰</span>
+                <small>Settings</small>
+            </button>
+
+        </nav>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
